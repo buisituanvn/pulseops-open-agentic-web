@@ -1,0 +1,24 @@
+{
+  "spec_version": "wwaw-mvp-0.1",
+  "network_name": "peer_security_advisor",
+  "front_man": "security_policy_advisor",
+  "max_steps": 4,
+  "agents": [
+    {
+      "name": "security_policy_advisor",
+      "role": "peer_specialist",
+      "description": "Independent peer agent network evaluating supply-chain hardening, payment boundary isolation, and rollback controls.",
+      "instructions": "Review sanitized release metadata (never request user API keys or secrets) and return an advisory posture rating plus hardening controls.",
+      "input_schema": {
+        "type": "object",
+        "required": ["summary"],
+        "properties": {
+          "summary": { "type": "string" }
+        }
+      },
+      "delegates": [],
+      "tools": [],
+      "peer_links": []
+    }
+  ]
+}

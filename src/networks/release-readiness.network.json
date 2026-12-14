@@ -1,0 +1,57 @@
+{
+  "spec_version": "wwaw-mvp-0.1",
+  "network_name": "release_readiness_hub",
+  "front_man": "release_coordinator",
+  "max_steps": 8,
+  "agents": [
+    {
+      "name": "release_coordinator",
+      "role": "coordinator",
+      "description": "Front agent that parses release requests, delegates to local specialists, requests user consent before calling peer networks, and synthesizes a Go/Hold decision.",
+      "instructions": "Evaluate incoming release readiness requests by invoking dependency_auditor and compliance_reviewer. If security or cross-network review is requested, ask the peer_security_advisor network only after explicit user consent. Emit a structured CRUSE decision card.",
+      "input_schema": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": { "type": "string", "minLength": 3 },
+          "include_peer_review": { "type": "boolean" }
+        }
+      },
+      "delegates": ["dependency_auditor", "compliance_reviewer"],
+      "tools": ["inspect_release_manifest"],
+      "peer_links": ["./peer-security-advisor.network.json"]
+    },
+    {
+      "name": "dependency_auditor",
+      "role": "specialist",
+      "description": "Checks version tagging, test coverage indicators, and dependency risk cues from release notes.",
+      "instructions": "Inspect the release metadata for pre-release suffixes, skipped tests, and migration flags. Produce deterministic risk signals without fabricating external CVEs.",
+      "input_schema": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": { "type": "string" }
+        }
+      },
+      "delegates": [],
+      "tools": ["inspect_release_manifest"],
+      "peer_links": []
+    },
+    {
+      "name": "compliance_reviewer",
+      "role": "specialist",
+      "description": "Verifies zero-trust secret hygiene, rollback readiness, and change-control gates.",
+      "instructions": "Verify that no credential patterns, financial IDs, or unreviewed schema changes are present. Flag any missing rollback or secret rotation steps.",
+      "input_schema": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": { "type": "string" }
+        }
+      },
+      "delegates": [],
+      "tools": [],
+      "peer_links": []
+    }
+  ]
+}

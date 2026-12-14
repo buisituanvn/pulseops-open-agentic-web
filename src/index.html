@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseOps — Open Agentic Web Release Readiness Hub</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="agent-manifest" href="./.well-known/agent-manifest.json" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="pill">World Wide Agentic Web (WWAW) MVP Spec</span>
+      <h1>PulseOps — Open Agentic Release Readiness Hub</h1>
+      <p class="subtitle">
+        Zero-backend multi-agent network running 100% inside your browser tab via declarative
+        <code>agent-manifest.json</code>, WebMCP tools, BYOK LLM isolation, and explicit User-in-the-Loop cross-network consent.
+      </p>
+      <div class="manifest-links">
+        <a href="./.well-known/agent-manifest.json" target="_blank" rel="noopener">Inspect .well-known/agent-manifest.json</a>
+        <a href="./agent-manifest.json" target="_blank" rel="noopener">Root agent-manifest.json</a>
+        <a href="./networks/release-readiness.network.json" target="_blank" rel="noopener">Primary Network JSON</a>
+        <a href="./networks/peer-security-advisor.network.json" target="_blank" rel="noopener">Peer Network JSON</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="panel">
+      <h2>1. Query Agent Network</h2>
+      <div id="sample-buttons" class="samples"></div>
+      <label for="query-input">Release Readiness Request</label>
+      <textarea id="query-input" rows="4" placeholder="Describe your release version, test status, migrations, or security checks..."></textarea>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="peer-toggle" checked />
+        Request cross-network Peer Security Advisor (triggers explicit User-in-the-Loop consent)
+      </label>
+
+      <div class="actions-row">
+        <button id="run-btn" class="primary">Run Multi-Agent Audit</button>
+        <button id="export-btn" class="secondary" disabled>Export Sign-Off JSON (WebMCP)</button>
+      </div>
+      <p id="status-line" class="status-line">Loading agent-manifest.json...</p>
+    </section>
+
+    <section class="panel">
+      <h2>2. Visitor LLM Config (BYOK — Memory Only)</h2>
+      <p class="hint">
+        Site hosts never pay for visitor inference. Run instantly in <strong>Local Deterministic</strong> mode, or plug in your own OpenAI-compatible key (held only in tab RAM, never saved to storage or sent to peer networks).
+      </p>
+      <label for="provider-mode">Inference Mode</label>
+      <select id="provider-mode">
+        <option value="local_deterministic">Local Deterministic Engine (No Key Needed)</option>
+        <option value="openai_compatible_byok">OpenAI-Compatible BYOK Endpoint</option>
+      </select>
+
+      <div id="byok-fields" class="hidden">
+        <label for="byok-endpoint">Chat Completions URL</label>
+        <input id="byok-endpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions" />
+        <label for="byok-model">Model</label>
+        <input id="byok-model" type="text" placeholder="gpt-4o-mini" />
+        <label for="byok-key">API Key (Tab RAM Only)</label>
+        <input id="byok-key" type="password" autocomplete="off" placeholder="sk-..." />
+      </div>
+
+      <h3>Discovered Agents</h3>
+      <ul id="agent-list" class="agent-list"></ul>
+    </section>
+
+    <section class="panel full-width">
+      <h2>3. CRUSE Generative Decision UI</h2>
+      <div id="cruse-output" class="cruse-grid">
+        <p class="hint">Run a query to inspect structured decision cards, verification findings, and peer advisories.</p>
+      </div>
+    </section>
+
+    <section class="panel full-width">
+      <h2>4. Execution Trace &amp; Consent Audit Log</h2>
+      <div class="trace-columns">
+        <div>
+          <h3>Multi-Agent Span Trace</h3>
+          <ol id="trace-list" class="trace-list"></ol>
+        </div>
+        <div>
+          <h3>Zero-Trust Consent Audit</h3>
+          <ul id="consent-list" class="trace-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="consent-dialog" class="consent-dialog">
+    <h3 id="consent-title">User Consent Required</h3>
+    <p id="consent-body"></p>
+    <pre id="consent-payload"></pre>
+    <p class="hint">Your BYOK API key is NEVER shared with peer networks.</p>
+    <div class="actions-row">
+      <button id="consent-approve" class="primary">Approve Once</button>
+      <button id="consent-deny" class="danger">Deny</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

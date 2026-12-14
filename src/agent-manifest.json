@@ -1,0 +1,42 @@
+{
+  "spec_version": "wwaw-mvp-0.1",
+  "name": "release_readiness_hub",
+  "title": "PulseOps — Open Agentic Release & Compliance Readiness Hub",
+  "description": "Browser-native multi-agent release gatekeeper verifying dependency hygiene, compliance checklists, and peer security advisories without any proprietary backend.",
+  "front_man": "release_coordinator",
+  "network": "./networks/release-readiness.network.json",
+  "peer_policy": "consent_required",
+  "allowed_peers": [
+    "./networks/peer-security-advisor.network.json"
+  ],
+  "link_labels": {
+    "./networks/peer-security-advisor.network.json": "Peer Security Advisor Network (External CVE & Supply-Chain Policy Check)"
+  },
+  "llm_config": {
+    "default_mode": "local_deterministic",
+    "supported_providers": [
+      "local_deterministic",
+      "openai_compatible_byok"
+    ],
+    "key_storage_policy": "memory_only_never_persisted"
+  },
+  "actions": [
+    {
+      "name": "inspect_release_manifest",
+      "protocol": "webmcp",
+      "sensitivity": "read_only",
+      "description": "Parses a submitted release summary and checks semver, test pass rate, and secret hygiene."
+    },
+    {
+      "name": "export_readiness_report",
+      "protocol": "webmcp",
+      "sensitivity": "user_consent_required",
+      "description": "Generates a downloadable JSON/Markdown release sign-off artifact inside the browser tab."
+    }
+  ],
+  "sample_queries": [
+    "Audit release v2.4.0 for checkout-service: 48/48 tests passed, 0 critical CVEs, database migration included.",
+    "Check emergency hotfix v2.4.1-rc1 with skipped integration tests and pending token rotation.",
+    "Run full cross-network security advisory review for payments-gateway v3.1.0 before production deploy."
+  ]
+}
